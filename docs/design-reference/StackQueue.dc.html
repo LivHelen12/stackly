@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Stack e queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1322}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #FBBF24;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E1322;color:#EEF1F8;font-family:'Space Grotesk',system-ui,sans-serif;padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Main.dc.html" aria-label="Sair para a trilha" style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#182036;display:flex;align-items:center;justify-content:center;color:#EEF1F8;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.06em"><span>STACK E QUEUE</span><span>{{stepNum}}/4</span></div>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:4px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="4">
+<button onClick="{{b.pick}}" aria-label="{{b.label}}" aria-current="{{b.current}}" style="height:44px;padding:0;border:none;background:transparent;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;border-radius:3px;background:{{b.bg}}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+
+<sc-if value="{{isC1}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Mesmos itens, regras diferentes de saída.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Stack e queue não mudam o que você guarda. Elas só decidem <strong style="color:#EEF1F8">quem sai primeiro</strong>.</p>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center">
+<div style="font-size:16px;font-weight:700">Stack</div>
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#FBBF24">LIFO</div>
+<div style="width:84px;box-sizing:border-box;border:2px solid #2E3858;border-top:none;border-radius:0 0 12px 12px;padding:6px;display:flex;flex-direction:column;gap:4px">
+<div style="height:28px;border-radius:6px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace">3</div>
+<div style="height:28px;border-radius:6px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace">2</div>
+<div style="height:28px;border-radius:6px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace">1</div>
+</div>
+<div style="font-size:13px;line-height:1.4;color:#A3ACC6;text-align:center">Último a entrar, primeiro a sair. Pilha de pratos.</div>
+</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center">
+<div style="font-size:16px;font-weight:700">Queue</div>
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#FBBF24">FIFO</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:112px;justify-content:center">
+<div style="display:flex;gap:4px;border-top:2px solid #2E3858;border-bottom:2px solid #2E3858;padding:6px 2px">
+<div style="width:28px;height:28px;border-radius:6px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace">1</div>
+<div style="width:28px;height:28px;border-radius:6px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace">2</div>
+<div style="width:28px;height:28px;border-radius:6px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace">3</div>
+</div>
+<div style="font:600 10px 'JetBrains Mono',monospace;color:#FBBF24">◀ sai · · · entra ◀</div>
+</div>
+<div style="font-size:13px;line-height:1.4;color:#A3ACC6;text-align:center">Primeiro a entrar, primeiro a sair. Fila do mercado.</div>
+</div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">Em ambas, colocar e tirar custa <strong style="color:#5EEAD4">O(1)</strong>. O destaque mostra quem sairia agora.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showSandbox}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">{{sandboxLabel}}</div>
+<sc-if value="{{isChallenge}}" hint-placeholder-val="{{ false }}">
+<div style="background:#182036;border:1px solid {{goalBorder}};border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<div style="font:600 11px 'JetBrains Mono',monospace;color:#0E1322;background:{{goalBg}};border-radius:6px;padding:3px 6px;flex-shrink:0">{{goalTag}}</div>
+<div style="font-size:14px;line-height:1.4">Coloque 1, 2 e 3 e retire tudo. Escolha o modo em que a saída fica <span style="font-family:'JetBrains Mono',monospace">1, 2, 3</span>.</div>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px;padding:4px;border-radius:14px;background:#182036">
+<button onClick="{{toStack}}" aria-pressed="{{isStack}}" style="min-height:44px;border-radius:10px;border:none;background:{{stackBg}};color:{{stackFg}};font-size:15px;font-weight:700">Stack</button>
+<button onClick="{{toQueue}}" aria-pressed="{{isQueue}}" style="min-height:44px;border-radius:10px;border:none;background:{{queueBg}};color:{{queueFg}};font-size:15px;font-weight:700">Queue</button>
+</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:250px;box-sizing:border-box">
+<sc-if value="{{isStack}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:14px;align-items:flex-end;justify-content:center">
+<div style="width:140px;min-height:210px;box-sizing:border-box;border:2px solid #2E3858;border-top:none;border-radius:0 0 14px 14px;padding:8px;display:flex;flex-direction:column-reverse;gap:6px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div style="height:34px;border-radius:8px;background:{{it.bg}};border:2px solid {{it.border}};display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#EEF1F8">{{it.v}}</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding-bottom:8px;font:600 12px 'JetBrains Mono',monospace;color:#FBBF24"><span>▲ entra</span><span>▲ sai</span><span style="color:#A3ACC6;font-weight:400">pelo topo</span></div>
+</div>
+</sc-if>
+<sc-if value="{{isQueue}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding-top:50px">
+<div style="display:flex;justify-content:space-between;font:600 12px 'JetBrains Mono',monospace;color:#FBBF24"><span>◀ sai (frente)</span><span>entra (fim) ◀</span></div>
+<div style="min-height:60px;box-sizing:border-box;border-top:2px solid #2E3858;border-bottom:2px solid #2E3858;padding:10px 4px;display:flex;gap:6px;align-items:center">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div style="width:38px;height:38px;flex-shrink:0;border-radius:8px;background:{{it.bg}};border:2px solid {{it.border}};display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#EEF1F8">{{it.v}}</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto">
+<span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">ordem de saída:</span>
+<span style="font:600 14px 'JetBrains Mono',monospace;color:#5EEAD4">{{outText}}</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<button onClick="{{push}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:700 13px 'JetBrains Mono',monospace">{{pushLabel}}</button>
+<button onClick="{{pop}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:700 13px 'JetBrains Mono',monospace">{{popLabel}}</button>
+<button onClick="{{resetBoard}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:600">Limpar</button>
+</div>
+<div aria-live="polite" style="font-size:14px;line-height:1.4;color:{{logColor}};min-height:40px">{{log}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">RESUMO</div>
+<h2 style="margin:0;font-size:26px;line-height:1.15;font-weight:700">Onde elas aparecem</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45">
+<div style="font:600 13px 'JetBrains Mono',monospace;color:#FBBF24">STACK · LIFO</div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Desfazer (Ctrl+Z) e o botão voltar do navegador.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>A call stack: cada função chamada é empilhada.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>DFS em grafos (Fase 3).</span></div>
+</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45">
+<div style="font:600 13px 'JetBrains Mono',monospace;color:#FBBF24">QUEUE · FIFO</div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Fila de impressão e tarefas em background.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Filas de mensagens entre serviços.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>BFS em grafos (Fase 3).</span></div>
+</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;gap:10px;font-size:15px;line-height:1.45"><span style="color:#F87171;font-weight:700">!</span><span>Tirar de uma estrutura vazia (underflow) ou encher demais (overflow) são erros clássicos.</span></div>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display:flex;gap:10px;align-items:stretch">
+<div style="flex-shrink:0;display:block">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" style="min-height:52px;padding:0 20px;border-radius:14px;border:1px solid #2E3858;background:#182036;color:#EEF1F8;font-size:15px;font-weight:600">Voltar</button>
+</sc-if>
+</div>
+<div style="flex:1;min-width:0;display:block">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" style="width:100%;min-height:52px;border-radius:14px;border:none;background:#5EEAD4;color:#0E1322;font-size:16px;font-weight:700">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<a href="BuscaBinaria.dc.html" style="width:100%;box-sizing:border-box;min-height:52px;padding:6px 12px;border-radius:14px;background:#5EEAD4;color:#0E1322;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px"><span style="font-size:16px;font-weight:700">Concluir módulo</span><span style="font:500 12px 'JetBrains Mono',monospace">próximo: Busca binária</span></a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  board(mode) {
+    return { mode: mode || 'stack', items: [], next: 1, out: [], log: 'Coloque itens e retire para ver a ordem de saída.', kind: 'info' };
+  }
+  st() { return Object.assign({ step: 0, solved: false }, this.board(), this.state || {}); }
+  go(step) { this.setState(Object.assign({ step: step }, this.board())); }
+  renderVals() {
+    const s = this.st();
+    const colors = { info: '#A3ACC6', ok: '#5EEAD4', err: '#F87171' };
+    const isStack = s.mode === 'stack';
+    const leaving = s.items.length ? (isStack ? s.items.length - 1 : 0) : -1;
+    const items = s.items.map((v, i) => ({ v: v, bg: i === leaving ? '#2A2614' : '#1E2640', border: i === leaving ? '#FBBF24' : '#2E3858' }));
+    const nextLabels = ['Vamos brincar', 'Ir para o desafio', s.solved ? 'Ver resumo' : 'Ver resumo'];
+    return {
+      stepNum: s.step + 1,
+      bars: [0, 1, 2, 3].map((i) => ({ bg: i === s.step ? '#5EEAD4' : i < s.step ? '#2F7F76' : '#2E3858', current: i === s.step ? 'step' : 'false', label: 'Ir para o passo ' + (i + 1), pick: () => this.go(i) })),
+      isC1: s.step === 0,
+      isChallenge: s.step === 2,
+      showSandbox: s.step === 1 || s.step === 2,
+      isSummary: s.step === 3,
+      sandboxLabel: s.step === 1 ? 'BRINCAR' : 'DESAFIO',
+      canBack: s.step > 0,
+      notLast: s.step < 3,
+      nextLabel: nextLabels[s.step] || '',
+      goalTag: s.solved ? 'FEITO' : 'META',
+      goalBg: s.solved ? '#5EEAD4' : '#FBBF24',
+      goalBorder: s.solved ? '#5EEAD4' : '#2E3858',
+      isStack: isStack,
+      isQueue: !isStack,
+      stackBg: isStack ? '#5EEAD4' : 'transparent',
+      stackFg: isStack ? '#0E1322' : '#A3ACC6',
+      queueBg: isStack ? 'transparent' : '#5EEAD4',
+      queueFg: isStack ? '#A3ACC6' : '#0E1322',
+      items: items,
+      outText: s.out.length ? s.out.join(', ') : '—',
+      pushLabel: isStack ? 'push(' + s.next + ')' : 'enqueue(' + s.next + ')',
+      popLabel: isStack ? 'pop()' : 'dequeue()',
+      log: s.log,
+      logColor: colors[s.kind],
+      toStack: () => this.setState(this.board('stack')),
+      toQueue: () => this.setState(this.board('queue')),
+      push: () => {
+        if (s.items.length >= 5) { this.setState({ log: 'Cheio! Na vida real seria um stack overflow ou uma fila recusando itens.', kind: 'err' }); return; }
+        this.setState({ items: s.items.concat([s.next]), next: s.next + 1, log: s.next + ' entrou.', kind: 'info' });
+      },
+      pop: () => {
+        if (!s.items.length) { this.setState({ log: 'Vazio! Tirar de uma estrutura vazia é um erro (underflow).', kind: 'err' }); return; }
+        const items2 = s.items.slice();
+        const v = isStack ? items2.pop() : items2.shift();
+        const out = s.out.concat([v]);
+        const done = items2.length === 0 && out.length === 3;
+        if (s.step === 2 && done && out.join(',') === '1,2,3') { this.setState({ items: items2, out: out, solved: true, log: 'Isso! A queue preserva a ordem de chegada.', kind: 'ok' }); return; }
+        if (s.step === 2 && done && out.join(',') === '3,2,1') { this.setState({ items: items2, out: out, log: 'Saiu ao contrário: 3, 2, 1. Limpe e tente o outro modo.', kind: 'err' }); return; }
+        this.setState({ items: items2, out: out, log: v + ' saiu.', kind: 'info' });
+      },
+      resetBoard: () => this.setState(this.board(s.mode)),
+      next: () => this.go(Math.min(3, s.step + 1)),
+      back: () => this.go(Math.max(0, s.step - 1))
+    };
+  }
+}
+</script>
+</body>
+</html>

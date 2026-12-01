@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Array</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1322}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #FBBF24;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E1322;color:#EEF1F8;font-family:'Space Grotesk',system-ui,sans-serif;padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Main.dc.html" aria-label="Sair para a trilha" style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#182036;display:flex;align-items:center;justify-content:center;color:#EEF1F8;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.06em"><span>ARRAY</span><span>{{stepNum}}/5</span></div>
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:4px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<button onClick="{{b.pick}}" aria-label="{{b.label}}" aria-current="{{b.current}}" style="height:44px;padding:0;border:none;background:transparent;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;border-radius:3px;background:{{b.bg}}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+
+<sc-if value="{{isC1}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 1/2</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Um array é uma fila de caixinhas coladas.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Os elementos ficam <strong style="color:#EEF1F8">lado a lado</strong>, sem buracos. Por isso dá para calcular onde qualquer um está, sem procurar.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px 10px;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:4px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:600 12px 'JetBrains Mono',monospace;color:#EEF1F8">[0]</span><div style="width:100%;height:52px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">4</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x00</span><span style="font:400 10px 'JetBrains Mono',monospace;color:#A3ACC6">byte 0</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:600 12px 'JetBrains Mono',monospace;color:#EEF1F8">[1]</span><div style="width:100%;height:52px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">8</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x04</span><span style="font:400 10px 'JetBrains Mono',monospace;color:#A3ACC6">byte 4</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:600 12px 'JetBrains Mono',monospace;color:#EEF1F8">[2]</span><div style="width:100%;height:52px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">15</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x08</span><span style="font:400 10px 'JetBrains Mono',monospace;color:#A3ACC6">byte 8</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:600 12px 'JetBrains Mono',monospace;color:#FBBF24">[3]</span><div style="width:100%;height:52px;border-radius:8px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">16</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x0C</span><span style="font:400 10px 'JetBrains Mono',monospace;color:#A3ACC6">byte 12</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font:600 12px 'JetBrains Mono',monospace;color:#EEF1F8">[4]</span><div style="width:100%;height:52px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">23</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x10</span><span style="font:400 10px 'JetBrains Mono',monospace;color:#A3ACC6">byte 16</span></div>
+</div>
+<div style="background:#182036;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.04em">COMO ACHAR O <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">[3]</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="width:22px;height:22px;flex-shrink:0;border-radius:6px;background:#222B45;display:flex;align-items:center;justify-content:center;font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4">1</span><span style="font-size:14px;line-height:1.45">O array começa no byte <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">0x00</span>. É lá que mora o <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">[0]</span>.</span></div><div style="display:flex;gap:10px;align-items:flex-start"><span style="width:22px;height:22px;flex-shrink:0;border-radius:6px;background:#222B45;display:flex;align-items:center;justify-content:center;font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4">2</span><span style="font-size:14px;line-height:1.45">Antes do <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">[3]</span> existem 3 itens: <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">[0]</span>, <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">[1]</span> e <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">[2]</span>.</span></div><div style="display:flex;gap:10px;align-items:flex-start"><span style="width:22px;height:22px;flex-shrink:0;border-radius:6px;background:#222B45;display:flex;align-items:center;justify-content:center;font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4">3</span><span style="font-size:14px;line-height:1.45">Cada item é um <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">int</span> e ocupa 4 bytes (módulo Bytes e tipos).</span></div><div style="display:flex;gap:10px;align-items:flex-start"><span style="width:22px;height:22px;flex-shrink:0;border-radius:6px;background:#222B45;display:flex;align-items:center;justify-content:center;font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4">4</span><span style="font-size:14px;line-height:1.45">Então é só pular 3 × 4 = <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">12 bytes</span>.</span></div><div style="display:flex;gap:10px;align-items:flex-start"><span style="width:22px;height:22px;flex-shrink:0;border-radius:6px;background:#222B45;display:flex;align-items:center;justify-content:center;font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4">5</span><span style="font-size:14px;line-height:1.45">0 + 12 = byte 12, que em hexadecimal se escreve <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">0x0C</span>.</span></div>
+</div>
+<div style="border:1px dashed #2E3858;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+<div style="font:400 12px 'JetBrains Mono',monospace;color:#A3ACC6">a regra geral</div>
+<div style="font:600 15px 'JetBrains Mono',monospace">endereço = início + índice × tamanho</div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">São sempre essas mesmas contas, tenha o array 5 ou 5 milhões de itens. Por isso o acesso é <strong style="color:#5EEAD4">O(1)</strong>: tempo constante.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isC2}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 2/2</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Abrir espaço no meio custa caro.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Como não há buracos, inserir no meio obriga todo mundo à direita a <strong style="color:#FBBF24">andar uma casa</strong>.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;gap:12px">
+<div style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">antes · inserir 99 em [1]</div>
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:4px">
+<div style="height:48px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">4</div>
+<div style="height:48px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">8</div>
+<div style="height:48px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">15</div>
+<div style="height:48px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">16</div>
+<div style="height:48px;border-radius:8px;border:2px dashed #2E3858"></div>
+</div>
+<div style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">depois</div>
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:4px">
+<div style="height:48px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">4</div>
+<div style="height:48px;border-radius:8px;border:2px solid #5EEAD4;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">99</div>
+<div style="height:48px;border-radius:8px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">8</div>
+<div style="height:48px;border-radius:8px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">15</div>
+<div style="height:48px;border-radius:8px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center;font:700 16px 'JetBrains Mono',monospace;color:#5EEAD4">16</div>
+</div>
+<div style="font:600 13px 'JetBrains Mono',monospace;color:#FBBF24">3 deslocamentos</div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">No pior caso (inserir no início), <strong style="color:#EEF1F8">todos</strong> os n elementos andam: <strong style="color:#FBBF24">O(n)</strong>. No fim, ninguém anda.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showSandbox}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">{{sandboxLabel}}</div>
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">Toque num índice para ler. Insira no início, no meio ou no fim e compare o custo.</p>
+</sc-if>
+<sc-if value="{{isChallenge}}" hint-placeholder-val="{{ false }}">
+<div style="background:#182036;border:1px solid {{goalBorder}};border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<div style="font:600 11px 'JetBrains Mono',monospace;color:#0E1322;background:{{goalBg}};border-radius:6px;padding:3px 6px;flex-shrink:0">{{goalTag}}</div>
+<div style="font-size:14px;line-height:1.4">Encha o array até 8 itens com <strong>zero</strong> deslocamentos.</div>
+</div>
+</sc-if>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.04em">arr[{{len}}] · capacidade 8</div>
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:4px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+<button onClick="{{s.read}}" aria-label="Ler índice {{s.idx}}" style="width:100%;min-height:52px;border-radius:8px;border:2px {{s.borderStyle}} {{s.border}};background:{{s.bg}};color:#5EEAD4;font:600 14px 'JetBrains Mono',monospace;padding:0">{{s.value}}</button>
+<span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">{{s.idx}}</span>
+<span style="font:600 10px 'JetBrains Mono',monospace;color:#FBBF24;height:12px">{{s.tag}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<div style="background:#0E1322;border-radius:10px;padding:10px 12px"><div style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">última operação</div><div style="font:600 18px 'JetBrains Mono',monospace;color:{{costColor}}">{{cost}}</div></div>
+<div style="background:#0E1322;border-radius:10px;padding:10px 12px"><div style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">deslocamentos</div><div style="font:600 18px 'JetBrains Mono',monospace;color:#EEF1F8">{{total}}</div></div>
+</div>
+</div>
+<div style="font:500 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.06em">INSERIR {{nextVal}}</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<button onClick="{{insStart}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:700">No início</button>
+<button onClick="{{insMid}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:700">No [2]</button>
+<button onClick="{{insEnd}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:700">No fim</button>
+</div>
+<button onClick="{{resetBoard}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:600">Recomeçar</button>
+<div aria-live="polite" style="font-size:14px;line-height:1.4;color:{{logColor}};min-height:40px">{{log}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">RESUMO</div>
+<h2 style="margin:0;font-size:26px;line-height:1.15;font-weight:700">Quando usar arrays</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Acessar por índice: <span style="font-family:'JetBrains Mono',monospace">O(1)</span>.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Percorrer em ordem: elementos colados são rápidos para o cache do processador.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Adicionar sempre no fim.</span></div>
+</div>
+<h2 style="margin:6px 0 0;font-size:20px;font-weight:700">Evite quando</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span>Insere ou remove muito no início ou no meio: <span style="font-family:'JetBrains Mono',monospace">O(n)</span> a cada vez. {{shiftNote}}</span></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#A3ACC6">O <span style="font-family:'JetBrains Mono',monospace">Array</span> do JavaScript e a <span style="font-family:'JetBrains Mono',monospace">list</span> do Python são arrays dinâmicos: quando enchem, alocam um bloco maior e copiam tudo.</p>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display:flex;gap:10px;align-items:stretch">
+<div style="flex-shrink:0;display:block">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" style="min-height:52px;padding:0 20px;border-radius:14px;border:1px solid #2E3858;background:#182036;color:#EEF1F8;font-size:15px;font-weight:600">Voltar</button>
+</sc-if>
+</div>
+<div style="flex:1;min-width:0;display:block">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" style="width:100%;min-height:52px;border-radius:14px;border:none;background:#5EEAD4;color:#0E1322;font-size:16px;font-weight:700">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<a href="LinkedList.dc.html" style="width:100%;box-sizing:border-box;min-height:52px;padding:6px 12px;border-radius:14px;background:#5EEAD4;color:#0E1322;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px"><span style="font-size:16px;font-weight:700">Concluir módulo</span><span style="font:500 12px 'JetBrains Mono',monospace">próximo: Linked list</span></a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  board() {
+    return { arr: [4, 8, 15, 16, 23], moved: [], inserted: -1, readIdx: -1, cost: '—', costKind: 'info', total: 0, nextVal: 42, log: 'Toque num índice ou insira um valor.', kind: 'info' };
+  }
+  st() { return Object.assign({ step: 0, sawShift: false }, this.board(), this.state || {}); }
+  insert(pos) {
+    const s = this.st();
+    if (s.arr.length >= 8) {
+      this.setState({ log: 'Array cheio! Um array dinâmico alocaria um bloco maior e copiaria os 8 elementos.', kind: 'err', cost: 'cheio', costKind: 'err' });
+      return;
+    }
+    const at = pos === 'end' ? s.arr.length : pos;
+    const shifts = s.arr.length - at;
+    const arr = s.arr.slice();
+    arr.splice(at, 0, s.nextVal);
+    const moved = [];
+    for (let i = at + 1; i < arr.length; i++) moved.push(i);
+    const total = s.total + shifts;
+    let log = shifts === 0 ? 'Inseriu no fim: ninguém precisou se mexer.' : 'Para abrir o [' + at + '], ' + shifts + ' elemento(s) andaram uma casa.';
+    let kind = shifts === 0 ? 'ok' : 'info';
+    if (s.step === 3 && arr.length === 8) {
+      if (total === 0) { log = 'Desafio concluído: 8 itens, zero deslocamentos. Inserir no fim é O(1).'; kind = 'ok'; }
+      else { log = 'Encheu, mas gastou ' + total + ' deslocamento(s). Recomece e tente gastar zero.'; kind = 'err'; }
+    }
+    this.setState({ arr: arr, moved: moved, inserted: at, readIdx: -1, cost: shifts === 0 ? 'O(1)' : shifts + ' mov.', costKind: shifts === 0 ? 'ok' : 'warn', total: total, nextVal: s.nextVal + 7, log: log, kind: kind, sawShift: s.sawShift || shifts > 0 });
+  }
+  go(step) { this.setState(Object.assign({ step: step }, this.board())); }
+  renderVals() {
+    const s = this.st();
+    const colors = { info: '#A3ACC6', ok: '#5EEAD4', err: '#F87171', warn: '#FBBF24' };
+    const solved = s.step === 3 && s.arr.length === 8 && s.total === 0;
+    const slots = [];
+    for (let i = 0; i < 8; i++) {
+      const has = i < s.arr.length;
+      const moved = s.moved.indexOf(i) >= 0;
+      const ins = s.inserted === i;
+      const rd = s.readIdx === i;
+      slots.push({
+        idx: i,
+        value: has ? s.arr[i] : '',
+        tag: ins ? 'novo' : moved ? '→' : rd ? 'lido' : '',
+        border: rd || ins ? '#5EEAD4' : moved ? '#FBBF24' : '#2E3858',
+        borderStyle: has ? 'solid' : 'dashed',
+        bg: moved ? '#2A2614' : has ? '#1E2640' : 'transparent',
+        read: () => {
+          if (!has) { this.setState({ log: 'arr[' + i + '] está fora do tamanho atual: ler aqui é comportamento indefinido.', kind: 'err', readIdx: -1 }); return; }
+          this.setState({ readIdx: i, moved: [], inserted: -1, cost: 'O(1)', costKind: 'ok', log: 'arr[' + i + '] = ' + s.arr[i] + '. Endereço = 0 + ' + i + ' × 4 = byte ' + (i * 4) + '.', kind: 'ok' });
+        }
+      });
+    }
+    const nextLabels = ['Próximo', 'Vamos brincar', 'Ir para o desafio', solved ? 'Ver resumo' : 'Ver resumo'];
+    return {
+      stepNum: s.step + 1,
+      bars: [0, 1, 2, 3, 4].map((i) => ({ bg: i === s.step ? '#5EEAD4' : i < s.step ? '#2F7F76' : '#2E3858', current: i === s.step ? 'step' : 'false', label: 'Ir para o passo ' + (i + 1), pick: () => this.go(i) })),
+      isC1: s.step === 0,
+      isC2: s.step === 1,
+      isPlay: s.step === 2,
+      isChallenge: s.step === 3,
+      showSandbox: s.step === 2 || s.step === 3,
+      isSummary: s.step === 4,
+      sandboxLabel: s.step === 2 ? 'BRINCAR' : 'DESAFIO',
+      canBack: s.step > 0,
+      notLast: s.step < 4,
+      nextLabel: nextLabels[s.step] || '',
+      goalTag: solved ? 'FEITO' : 'META',
+      goalBg: solved ? '#5EEAD4' : '#FBBF24',
+      goalBorder: solved ? '#5EEAD4' : '#2E3858',
+      slots: slots,
+      len: s.arr.length,
+      cost: s.cost,
+      costColor: colors[s.costKind],
+      total: s.total,
+      nextVal: s.nextVal,
+      log: s.log,
+      logColor: colors[s.kind],
+      shiftNote: s.sawShift ? 'Você viu os elementos andando.' : '',
+      insStart: () => this.insert(0),
+      insMid: () => this.insert(2),
+      insEnd: () => this.insert('end'),
+      resetBoard: () => this.setState(this.board()),
+      next: () => this.go(Math.min(4, s.step + 1)),
+      back: () => this.go(Math.max(0, s.step - 1))
+    };
+  }
+}
+</script>
+</body>
+</html>
