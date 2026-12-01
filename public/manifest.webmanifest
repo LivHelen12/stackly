@@ -1,0 +1,12 @@
+{
+  "name": "Stackly",
+  "short_name": "Stackly",
+  "description": "Revisão interativa de algoritmos e estruturas de dados.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E1322",
+  "theme_color": "#0E1322",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Linked list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1322}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default}
+a:focus-visible,button:focus-visible{outline:2px solid #FBBF24;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E1322;color:#EEF1F8;font-family:'Space Grotesk',system-ui,sans-serif;padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Main.dc.html" aria-label="Sair para a trilha" style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#182036;display:flex;align-items:center;justify-content:center;color:#EEF1F8;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.06em"><span>LINKED LIST</span><span>{{stepNum}}/5</span></div>
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:4px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<button onClick="{{b.pick}}" aria-label="{{b.label}}" aria-current="{{b.current}}" style="height:44px;padding:0;border:none;background:transparent;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;border-radius:3px;background:{{b.bg}}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+
+<sc-if value="{{isC1}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 1/2</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Cada nó guarda o endereço do próximo.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Um nó tem duas partes: o <strong style="color:#5EEAD4">valor</strong> e o <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">next</span>, um ponteiro com o endereço de onde o próximo nó mora.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:10px;font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6"><span style="width:64px;text-align:right">mora em</span><span>o que tem dentro</span></div>
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:64px;flex-shrink:0;text-align:right;font:600 12px 'JetBrains Mono',monospace;color:#A3ACC6">0x10</div>
+<div style="flex:1;display:flex;border-radius:12px;border:2px solid #2E3858;overflow:hidden;background:#1E2640">
+<div style="flex:1;padding:8px 10px;display:flex;align-items:center;gap:8px"><span style="font:700 15px 'JetBrains Mono',monospace">A</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">valor</span><span style="font:700 15px 'JetBrains Mono',monospace;color:#5EEAD4">10</span></div>
+<div style="width:96px;padding:8px 10px;background:#2A2614;border-left:2px solid #2E3858;display:flex;align-items:center;gap:6px"><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">next</span><span style="font:700 14px 'JetBrains Mono',monospace;color:#FBBF24">0x3A</span></div>
+</div>
+</div><div style="display:flex;align-items:center;gap:10px">
+<div style="width:64px;flex-shrink:0;text-align:right;font:600 12px 'JetBrains Mono',monospace;color:#FBBF24">0x3A</div>
+<div style="flex:1;display:flex;border-radius:12px;border:2px solid #2E3858;overflow:hidden;background:#1E2640">
+<div style="flex:1;padding:8px 10px;display:flex;align-items:center;gap:8px"><span style="font:700 15px 'JetBrains Mono',monospace">B</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">valor</span><span style="font:700 15px 'JetBrains Mono',monospace;color:#5EEAD4">20</span></div>
+<div style="width:96px;padding:8px 10px;background:#2A2614;border-left:2px solid #2E3858;display:flex;align-items:center;gap:6px"><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">next</span><span style="font:700 14px 'JetBrains Mono',monospace;color:#7DA2FF">0x24</span></div>
+</div>
+</div><div style="display:flex;align-items:center;gap:10px">
+<div style="width:64px;flex-shrink:0;text-align:right;font:600 12px 'JetBrains Mono',monospace;color:#7DA2FF">0x24</div>
+<div style="flex:1;display:flex;border-radius:12px;border:2px solid #2E3858;overflow:hidden;background:#1E2640">
+<div style="flex:1;padding:8px 10px;display:flex;align-items:center;gap:8px"><span style="font:700 15px 'JetBrains Mono',monospace">C</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">valor</span><span style="font:700 15px 'JetBrains Mono',monospace;color:#5EEAD4">30</span></div>
+<div style="width:96px;padding:8px 10px;background:#2A2614;border-left:2px solid #2E3858;display:flex;align-items:center;gap:6px"><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">next</span><span style="font:700 14px 'JetBrains Mono',monospace;color:#F87171">NULL</span></div>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45"><span style="font:700 13px 'JetBrains Mono',monospace;color:#FBBF24;flex-shrink:0;width:42px">0x3A</span><span>O <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">next</span> de A vale <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">0x3A</span> porque é ali que B mora. Siga a cor: o endereço guardado num nó é o endereço do seguinte.</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45"><span style="font:700 13px 'JetBrains Mono',monospace;color:#F87171;flex-shrink:0;width:42px">NULL</span><span>Um endereço especial que significa “lugar nenhum” (em C vale 0). C é o último, então seu <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">next</span> é NULL: é assim que se sabe que a lista acabou.</span></div>
+</div>
+<div style="border:1px dashed #2E3858;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="font:400 12px 'JetBrains Mono',monospace;color:#A3ACC6">no resto do módulo, desenhamos cada next como uma seta:</div>
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+<span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">head</span>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="padding:6px 8px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;font:700 13px 'JetBrains Mono',monospace">A·10</span>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="padding:6px 8px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;font:700 13px 'JetBrains Mono',monospace">B·20</span>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="padding:6px 8px;border-radius:8px;border:2px solid #2E3858;background:#1E2640;font:700 13px 'JetBrains Mono',monospace">C·30</span>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font:600 12px 'JetBrains Mono',monospace;color:#F87171">NULL</span>
+</div>
+<div style="font-size:13px;line-height:1.4;color:#A3ACC6"><span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">head</span> é só um ponteiro para o primeiro nó. Repare que os nós estão espalhados (0x10, 0x3A, 0x24), diferente do array.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isC2}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 2/2</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Inserir é barato. Achar é que custa.</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="background:#182036;border:1px solid #2E3858;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start">
+<span style="font:700 14px 'JetBrains Mono',monospace;color:#5EEAD4;flex-shrink:0">O(1)</span>
+<span style="font-size:15px;line-height:1.45">Com o nó em mãos, inserir ou remover é só <strong>religar 2 setas</strong>. Ninguém precisa andar, como no array.</span>
+</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start">
+<span style="font:700 14px 'JetBrains Mono',monospace;color:#FBBF24;flex-shrink:0">O(n)</span>
+<span style="font-size:15px;line-height:1.45">Não existe <span style="font-family:'JetBrains Mono',monospace">lista[2]</span>. Para chegar ao 3º nó, você sai do <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">head</span> e segue <span style="font-family:'JetBrains Mono',monospace">next</span> um por um.</span>
+</div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">É o trade-off inverso do array. Nos próximos passos você vai sentir os dois lados.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">BRINCAR · PERCORRER</div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">Comece no <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">head</span> e avance com <span style="font-family:'JetBrains Mono',monospace">atual = atual.next</span>. Vá até o fim, e um passo além.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:4px;justify-content:center">
+<sc-for list="{{walk}}" as="w" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:4px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="min-width:56px;padding:10px 6px;box-sizing:border-box;border-radius:10px;border:2px {{w.borderStyle}} {{w.border}};background:{{w.bg}};text-align:center;font:700 14px 'JetBrains Mono',monospace;color:{{w.fg}}">{{w.label}}</div>
+<span style="font:600 10px 'JetBrains Mono',monospace;color:#FBBF24;height:12px">{{w.tag}}</span>
+</div>
+<sc-if value="{{w.arrow}}" hint-placeholder-val="{{ true }}">
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" style="margin-bottom:18px"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:14px;padding:10px 12px;border-radius:10px;background:#0E1322">
+<span>atual = <span style="color:#FBBF24">{{curName}}</span></span><span style="color:#A3ACC6">passos: <span style="color:#EEF1F8">{{steps}}</span></span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<button onClick="{{advance}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:700 13px 'JetBrains Mono',monospace">atual = atual.next</button>
+<button onClick="{{toHead}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:700 13px 'JetBrains Mono',monospace">atual = head</button>
+</div>
+<div aria-live="polite" style="font-size:14px;line-height:1.4;color:{{logColor}};min-height:40px">{{log}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isChallenge}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">DESAFIO</div>
+<div style="background:#182036;border:1px solid {{goalBorder}};border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<div style="font:600 11px 'JetBrains Mono',monospace;color:#0E1322;background:{{goalBg}};border-radius:6px;padding:3px 6px;flex-shrink:0">{{goalTag}}</div>
+<div style="font-size:14px;line-height:1.4">Insira <strong>X</strong> entre <strong>A</strong> e <strong>B</strong> sem perder nenhum nó. A ordem das operações é com você.</div>
+</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;row-gap:10px">
+<span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">head</span>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+<sc-for list="{{chain}}" as="n" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:4px">
+<div style="padding:8px 10px;border-radius:10px;border:2px solid {{n.border}};background:#1E2640;font:700 14px 'JetBrains Mono',monospace">{{n.label}}</div>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+</div>
+</sc-for>
+<span style="font:600 12px 'JetBrains Mono',monospace;color:{{tailColor}};padding:6px 8px;border-radius:8px;border:1px dashed {{tailColor}}">{{tail}}</span>
+</div>
+<sc-if value="{{showFloating}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:#0E1322">
+<span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">novo nó:</span>
+<div style="padding:8px 10px;border-radius:10px;border:2px solid #5EEAD4;background:#1E2640;font:700 14px 'JetBrains Mono',monospace">X·15</div>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font:600 12px 'JetBrains Mono',monospace;color:#A3ACC6">{{floatingNext}}</span>
+</div>
+</sc-if>
+<sc-if value="{{hasLeak}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;border:2px dashed #F87171;background:#2A161C">
+<div style="font:600 11px 'JetBrains Mono',monospace;color:#F87171;letter-spacing:0.04em">MEMÓRIA PERDIDA · ninguém aponta pra cá</div>
+<div style="display:flex;align-items:center;gap:6px;opacity:0.75">
+<div style="padding:6px 10px;border-radius:10px;border:2px dashed #F87171;font:700 14px 'JetBrains Mono',monospace">B·20</div>
+<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 2l4 4-4 4" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round"></path></svg>
+<div style="padding:6px 10px;border-radius:10px;border:2px dashed #F87171;font:700 14px 'JetBrains Mono',monospace">C·30</div>
+</div>
+</div>
+</sc-if>
+</div>
+<button onClick="{{linkX}}" disabled="{{xDone}}" style="min-height:48px;border-radius:12px;border:2px solid {{xBorder}};background:#1E2640;color:#EEF1F8;font:600 15px 'JetBrains Mono',monospace;text-align:left;padding:0 14px;opacity:{{xOpacity}}">X.next = A.next</button>
+<button onClick="{{linkA}}" disabled="{{aDone}}" style="min-height:48px;border-radius:12px;border:2px solid {{aBorder}};background:#1E2640;color:#EEF1F8;font:600 15px 'JetBrains Mono',monospace;text-align:left;padding:0 14px;opacity:{{aOpacity}}">A.next = X</button>
+<button onClick="{{resetBoard}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:600">Recomeçar</button>
+<div aria-live="polite" style="font-size:14px;line-height:1.4;color:{{logColor}};min-height:40px">{{log}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">RESUMO</div>
+<h2 style="margin:0;font-size:26px;line-height:1.15;font-weight:700">Quando usar linked list</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Muitas inserções e remoções onde você já tem o nó em mãos.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Base de outras estruturas: filas, pilhas, listas de adjacência em grafos.</span></div>
+</div>
+<h2 style="margin:6px 0 0;font-size:20px;font-weight:700">Evite quando</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span>Precisa de acesso por posição: o 500º nó custa 500 passos.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span>Religar na ordem errada perde nós. {{leakNote}}</span></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#A3ACC6">Na prática, arrays costumam ganhar mesmo em inserções, porque nós espalhados na memória aproveitam mal o cache do processador.</p>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display:flex;gap:10px;align-items:stretch">
+<div style="flex-shrink:0;display:block">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" style="min-height:52px;padding:0 20px;border-radius:14px;border:1px solid #2E3858;background:#182036;color:#EEF1F8;font-size:15px;font-weight:600">Voltar</button>
+</sc-if>
+</div>
+<div style="flex:1;min-width:0;display:block">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" style="width:100%;min-height:52px;border-radius:14px;border:none;background:#5EEAD4;color:#0E1322;font-size:16px;font-weight:700">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<a href="StackQueue.dc.html" style="width:100%;box-sizing:border-box;min-height:52px;padding:6px 12px;border-radius:14px;background:#5EEAD4;color:#0E1322;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px"><span style="font-size:16px;font-weight:700">Concluir módulo</span><span style="font:500 12px 'JetBrains Mono',monospace">próximo: Stack e queue</span></a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  board() {
+    return { cur: 0, steps: 0, xLinked: false, aLinked: false, cycle: false, log: '', kind: 'info' };
+  }
+  st() { return Object.assign({ step: 0, sawLeak: false }, this.board(), this.state || {}); }
+  go(step) {
+    const b = this.board();
+    b.log = step === 3 ? 'Dica: pense no que acontece com B se A deixar de apontar para ele.' : 'atual começa no head (A).';
+    this.setState(Object.assign({ step: step }, b));
+  }
+  renderVals() {
+    const s = this.st();
+    const colors = { info: '#A3ACC6', ok: '#5EEAD4', err: '#F87171' };
+    const names = ['A·10', 'B·20', 'C·30', 'NULL'];
+    const walk = names.map((label, i) => {
+      const on = s.cur === i;
+      const isNull = i === 3;
+      return {
+        label: label,
+        arrow: i < 3,
+        tag: on ? '▲ atual' : '',
+        borderStyle: isNull ? 'dashed' : 'solid',
+        border: on ? (isNull ? '#F87171' : '#FBBF24') : '#2E3858',
+        bg: on && !isNull ? '#2A2614' : isNull ? 'transparent' : '#1E2640',
+        fg: isNull ? '#A3ACC6' : '#EEF1F8'
+      };
+    });
+    const A = { label: 'A·10', border: '#2E3858' };
+    const B = { label: 'B·20', border: '#2E3858' };
+    const C = { label: 'C·30', border: '#2E3858' };
+    const X = { label: 'X·15', border: '#5EEAD4' };
+    let chain, tail = 'NULL', tailColor = '#A3ACC6', leak = false;
+    const success = s.xLinked && s.aLinked && !s.cycle;
+    if (success) chain = [A, X, B, C];
+    else if (s.cycle) { chain = [A, X]; tail = '↺ X (ciclo)'; tailColor = '#F87171'; leak = true; }
+    else if (s.aLinked) { chain = [A, X]; leak = true; }
+    else chain = [A, B, C];
+    const solved = s.step === 3 && success;
+    const nextLabels = ['Próximo', 'Vamos brincar', 'Ir para o desafio', solved ? 'Ver resumo' : 'Ver resumo'];
+    return {
+      stepNum: s.step + 1,
+      bars: [0, 1, 2, 3, 4].map((i) => ({ bg: i === s.step ? '#5EEAD4' : i < s.step ? '#2F7F76' : '#2E3858', current: i === s.step ? 'step' : 'false', label: 'Ir para o passo ' + (i + 1), pick: () => this.go(i) })),
+      isC1: s.step === 0,
+      isC2: s.step === 1,
+      isPlay: s.step === 2,
+      isChallenge: s.step === 3,
+      isSummary: s.step === 4,
+      canBack: s.step > 0,
+      notLast: s.step < 4,
+      nextLabel: nextLabels[s.step] || '',
+      walk: walk,
+      curName: s.cur === 3 ? 'NULL' : names[s.cur].charAt(0),
+      steps: s.steps,
+      chain: chain,
+      tail: tail,
+      tailColor: tailColor,
+      hasLeak: leak,
+      showFloating: !s.aLinked,
+      floatingNext: s.xLinked ? 'B' : 'NULL',
+      xDone: s.xLinked || s.cycle,
+      aDone: s.aLinked,
+      xBorder: s.xLinked ? '#5EEAD4' : '#2E3858',
+      aBorder: s.aLinked ? (leak ? '#F87171' : '#5EEAD4') : '#2E3858',
+      xOpacity: s.xLinked || s.cycle ? 0.6 : 1,
+      aOpacity: s.aLinked ? 0.6 : 1,
+      goalTag: solved ? 'FEITO' : leak ? 'OPS' : 'META',
+      goalBg: solved ? '#5EEAD4' : leak ? '#F87171' : '#FBBF24',
+      goalBorder: solved ? '#5EEAD4' : leak ? '#F87171' : '#2E3858',
+      leakNote: s.sawLeak ? 'Você viu B e C sumirem.' : '',
+      log: s.log,
+      logColor: colors[s.kind],
+      advance: () => {
+        if (s.cur === 3) { this.setState({ log: 'atual é NULL: não existe atual.next. É o mesmo erro de NULL do módulo Memória e ponteiros.', kind: 'err' }); return; }
+        const cur = s.cur + 1;
+        const steps = s.steps + 1;
+        this.setState({ cur: cur, steps: steps, log: cur === 3 ? 'Chegou em NULL: fim da lista. Foram ' + steps + ' passos para atravessar 3 nós.' : 'atual agora é ' + names[cur].charAt(0) + '. Chegar ao nó ' + (cur + 1) + ' custou ' + steps + ' passo(s).', kind: cur === 3 ? 'ok' : 'info' });
+      },
+      toHead: () => this.setState({ cur: 0, steps: 0, log: 'De volta ao head.', kind: 'info' }),
+      linkX: () => {
+        if (s.aLinked) this.setState({ cycle: true, log: 'A.next já era X, então X.next = A.next faz X apontar para si mesmo: um ciclo. E B e C continuam perdidos.', kind: 'err' });
+        else this.setState({ xLinked: true, log: 'X agora aponta para B. A lista continua inteira, e B tem duas setas chegando.', kind: 'info' });
+      },
+      linkA: () => {
+        if (s.xLinked) this.setState({ aLinked: true, log: 'Perfeito: A → X → B → C. Primeiro segure o resto da lista, depois religue.', kind: 'ok' });
+        else this.setState({ aLinked: true, sawLeak: true, log: 'A agora aponta para X, mas ninguém aponta para B. B e C viraram vazamento de memória.', kind: 'err' });
+      },
+      resetBoard: () => this.go(s.step),
+      next: () => this.go(Math.min(4, s.step + 1)),
+      back: () => this.go(Math.max(0, s.step - 1))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # O nome do job ("check") é o nome do status exigido nos rulesets de main e develop.
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Fluxo decidido: só a develop abre PR para a main. Não há regra nativa do GitHub para isso.
+      - name: PR para main só a partir da develop
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref != 'develop'
+        run: |
+          echo "::error::PRs para a main devem vir da branch develop."
+          exit 1
+
+      # Actions fixadas por SHA (tag em comentário): uma tag movida não muda o que roda aqui.
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Tipos
+        run: npm run typecheck
+      - name: Sem any explícito
+        run: |
+          if grep -rnE ':\s*any\b|\bas any\b|<any>' src; then
+            echo "::error::Use tipos explícitos ou unknown + validação em vez de any."
+            exit 1
+          fi
+      - name: Sem sinks de HTML
+        run: |
+          if grep -rnE 'dangerouslySetInnerHTML|\.innerHTML\s*=|\beval\(|new Function\(' src --include='*.ts' --include='*.tsx'; then
+            echo "::error::Conteúdo é renderizado como elementos React, nunca como HTML."
+            exit 1
+          fi
+      - name: Testes
+        run: npm test -- --run
+      - name: Build
+        run: npm run build
+      - name: Dependências sem vulnerabilidade alta
+        run: npm audit --audit-level=high
