@@ -24,6 +24,29 @@ export function SummaryCard({ summary, insights }: { summary: SummaryStep; insig
           </ul>
         </section>
       ))}
+      {summary.table !== undefined && (
+        <section className="summary__section">
+          <h3 className="summary__heading">{summary.table.heading}</h3>
+          <table className="ref-table">
+            <thead>
+              <tr>
+                {summary.table.columns.map((c) => (
+                  <th key={c} scope="col">
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {summary.table.rows.map((row) => (
+                <tr key={row.join('|')}>
+                  {row.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
       {summary.notes.map((note, i) => (
         <p key={i} className="summary__note">
           <Rich text={note} />

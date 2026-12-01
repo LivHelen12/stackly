@@ -60,12 +60,12 @@ Convenções:
 
 | Passo | Conteúdo |
 |---|---|
-| Conceito 1 | "A memória é medida em bytes." Byte = menor unidade com endereço, 8 bits, valores de 0 a 255. Fileira de 8 bytes (0x00–0x07); o byte 0x03 guarda 42 = 00101010. Colinha de hexadecimal: 0x09=9, 0x0A=10, 0x0F=15, 0x10=16 |
+| Conceito 1 | "A memória é medida em bytes." Byte = menor unidade com endereço, 8 bits, valores de 0 a 255. Fileira de 8 bytes (0x00–0x07); o byte 0x03 guarda 42 = 00101010. Colinha de hexadecimal: 0x09=9, 0x0A=10, 0x0F=15, 0x10=16, com a ponte “1 dígito hex = 4 bits; 1 byte = 2 dígitos” |
 | Conceito 2 | "Cada tipo ocupa um número fixo de bytes." Barras proporcionais para char (1), bool (1), int (4), double (8). O endereço de uma variável é o do seu primeiro byte |
 | Conceito 3 | "Uma string é uma fileira de chars." `"oi"` = `o`(111) `i`(105) `\0`(0) → 2 letras, 3 bytes. Nota: JS/Python guardam o tamanho e usam UTF-8 (`"ã"` = 2 bytes) |
-| Brincar | 16 bytes livres. Botões: char, int, double, string "oi". Cada alocação ocupa bytes consecutivos a partir do primeiro livre e recebe um nome sequencial (a, b, c…). Lista: "b: int em 0x01 · 4B". Sem espaço → erro "out of memory em miniatura". Botão "Liberar tudo" |
-| Desafio | Ocupar **exatamente 16 bytes** com **pelo menos 3 tipos diferentes** (ex.: double + int + "oi" + char = 16). Encher com menos de 3 tipos → mensagem de erro e sugestão de liberar |
-| Resumo | Memória = bytes numerados; o tipo diz quantos bytes ler; string termina em `\0`. Cuidado: string maior que o espaço invade vizinhos (buffer overflow, ponte para a trilha de segurança). Nota sobre alinhamento (simplificado aqui) |
+| Brincar | 16 bytes livres. Botões: char, int, double, string "oi". Cada alocação ocupa bytes consecutivos a partir do primeiro livre e recebe um nome sequencial (a, b, c…). Lista: "b: int em 0x01 · 4B". Sem espaço → erro "out of memory em miniatura". Botão "Liberar tudo". **Parte 2, bits e hex:** 8 bits clicáveis (pesos 128…1) divididos em dois nibbles, cada um com o seu dígito hex; binário, hex e decimal ao mesmo tempo. Botões −1, +1 e Zerar: 255 + 1 dá a volta para 0 (overflow) e 0 − 1 vira 255 (underflow), mostrados como erro |
+| Desafio | Ocupar **exatamente 16 bytes** com **pelo menos 3 tipos diferentes** (ex.: double + int + "oi" + char = 16). Encher com menos de 3 tipos → mensagem de erro e sugestão de liberar. **Parte 2:** previsão "Quanto é 0x?? em binário?" com byte sorteado (dígitos diferentes, pelo menos uma letra A–F); as alternativas erradas são os nibbles trocados e um dígito errado por 1. Depois, montar o byte nos bits. Cada parte tem a sua previsão e meta; o desafio conta como resolvido com as duas |
+| Resumo | Memória = bytes numerados; o tipo diz quantos bytes ler; string termina em `\0`. Cuidado: string maior que o espaço invade vizinhos (buffer overflow, ponte para a trilha de segurança). Hexadecimal: 1 dígito = 4 bits, agrupar de 4 em 4 a partir da direita, hex → decimal = esquerda × 16 + direita. Cuidado: byte sem sinal vai até 255 e dá a volta. Tabela 0–F (hex, binário, decimal). Nota sobre alinhamento (simplificado aqui) |
 
 ### 2. Memória e ponteiros (6 passos)
 

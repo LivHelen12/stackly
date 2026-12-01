@@ -87,6 +87,9 @@ Significado consistente: **teal = valor/sucesso**, **âmbar = endereço/ponteiro
 
 - Brincar e Desafio: visualização à esquerda; texto, previsão, meta, controles e feedback à direita.
   No celular, tudo empilhado (texto → previsão → visualização → controles).
+- Uma tela pode ter duas partes (Bytes e tipos: variáveis, depois bits e hex): `PlayLayout` com `part`,
+  separadas por um divisor. Só a primeira parte tem o `h1` que recebe foco; a segunda usa `h2`.
+  Cada parte tem a sua previsão (ids gerados com `useId`) e o seu bloqueio.
 - Conceito e Resumo: coluna única com largura máxima de leitura (720px).
 - Stepper com rótulos ("1 · Conceito"); setas ← → do teclado trocam de passo.
 - Grids de 8 células viram 4 por linha abaixo de 560px. Endereços e índices com no mínimo 12px.

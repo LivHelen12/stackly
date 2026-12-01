@@ -107,10 +107,18 @@ export type SummaryItem = {
   readonly seen?: { readonly insight: Insight; readonly text: string };
 };
 
+/** Tabela de consulta no Resumo (ex.: 0–F em binário e decimal). Renderizada como <table>. */
+export type ReferenceTable = {
+  readonly heading: string;
+  readonly columns: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+};
+
 export type SummaryStep = {
   readonly kind: 'summary';
   readonly title: string;
   readonly sections: readonly { readonly heading: string; readonly items: readonly SummaryItem[] }[];
+  readonly table?: ReferenceTable;
   readonly notes: readonly Rich[];
 };
 

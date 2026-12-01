@@ -262,6 +262,12 @@
 .summary__item--use .summary__mark { color: var(--accent); background: var(--accent-bg); }
 .summary__item--care .summary__mark { color: var(--danger); background: var(--danger-bg); }
 .summary__seen { color: var(--pointer); }
+/* Tabela de consulta do Resumo (0–F). */
+.ref-table { width: 100%; max-width: 360px; border-collapse: collapse; font: 400 14px/1.4 var(--font-mono); }
+.ref-table th, .ref-table td { padding: 4px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.ref-table thead th { font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); }
+.ref-table tbody th { color: var(--pointer); font-weight: 700; }
+.ref-table td:last-child { color: var(--text-muted); }
 .summary__note { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
 
 /* ---------- Logo ---------- */

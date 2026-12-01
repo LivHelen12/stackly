@@ -13,7 +13,7 @@
 src/
   engines/        # TS puro, sem React/DOM, cada uma com *.test.ts
     types.ts      # EngineResult, hex()
-    bytes.ts  memory.ts  array.ts  linkedList.ts  stackQueue.ts  binarySearch.ts
+    bytes.ts  bits.ts  memory.ts  array.ts  linkedList.ts  stackQueue.ts  binarySearch.ts
   content/        # textos, metas, perguntas de previsão, resumos e textos de feedback
     moduleIds.ts  # ids e ordem da trilha (fonte única para rota e storage)
     types.ts      # schema do conteúdo (Rich, Visual, Extra, Step...)
