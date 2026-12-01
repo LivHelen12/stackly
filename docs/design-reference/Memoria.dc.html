@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Memória e ponteiros</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1322}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #FBBF24;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E1322;color:#EEF1F8;font-family:'Space Grotesk',system-ui,sans-serif;padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Main.dc.html" aria-label="Sair para a trilha" style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#182036;display:flex;align-items:center;justify-content:center;color:#EEF1F8;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.06em"><span>MEMÓRIA E PONTEIROS</span><span>{{stepNum}}/6</span></div>
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:4px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<button onClick="{{b.pick}}" aria-label="{{b.label}}" aria-current="{{b.current}}" style="height:44px;padding:0;border:none;background:transparent;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;border-radius:3px;background:{{b.bg}}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+
+<sc-if value="{{isC1}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 1/3</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">A memória é uma fileira de caixinhas.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Cada caixinha guarda um valor e tem um número fixo que nunca muda: o <strong style="color:#EEF1F8">endereço</strong>.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px 12px;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">12</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x00</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">7</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x04</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">25</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x08</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">42</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x0C</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">3</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x10</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45;color:#A3ACC6">
+<div style="display:flex;gap:10px"><span style="font-family:'JetBrains Mono',monospace;color:#FBBF24;flex-shrink:0">0x</span><span>Endereços costumam ser escritos em hexadecimal (base 16).</span></div>
+<div style="display:flex;gap:10px"><span style="font-family:'JetBrains Mono',monospace;color:#FBBF24;flex-shrink:0">+4</span><span>Um <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">int</span> ocupa 4 bytes, por isso os endereços pulam de 4 em 4.</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isC2}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 2/3</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Uma variável é um apelido para uma caixinha.</h2>
+<div style="background:#182036;border-radius:14px;padding:14px;font:400 15px 'JetBrains Mono',monospace"><span style="color:#A3ACC6">int</span> idade = <span style="color:#5EEAD4">25</span>;</div>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px 12px;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.45"><span style="font:600 11px 'JetBrains Mono',monospace;height:14px"></span><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">12</div><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x00</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.45"><span style="font:600 11px 'JetBrains Mono',monospace;height:14px"></span><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">7</div><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x04</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font:700 12px 'JetBrains Mono',monospace;color:#EEF1F8;height:14px">idade</span><div style="width:100%;height:56px;border-radius:10px;border:2px solid #5EEAD4;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">25</div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x08</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.45"><span style="font:600 11px 'JetBrains Mono',monospace;height:14px"></span><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">42</div><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x0C</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.45"><span style="font:600 11px 'JetBrains Mono',monospace;height:14px"></span><div style="width:100%;height:56px;border-radius:10px;border:2px solid #2E3858;background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 17px 'JetBrains Mono',monospace;color:#5EEAD4">3</div><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x10</span></div>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">O processador não conhece <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">idade</span>. Ele só conhece <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">0x08</span>. O nome existe para <strong style="color:#EEF1F8">você</strong>; o compilador traduz um no outro.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isC3}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 3/3</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Um ponteiro guarda um endereço.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">É uma variável como outra qualquer, mas o valor dentro dela é o <em>endereço</em> de outra caixinha.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;gap:14px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="width:88px;height:68px;border-radius:12px;border:2px solid #FBBF24;background:#2A2614;display:flex;align-items:center;justify-content:center"><span style="font:700 18px 'JetBrains Mono',monospace;color:#FBBF24">0x08</span></div>
+<span style="font:600 13px 'JetBrains Mono',monospace">p</span>
+</div>
+<svg width="48" height="20" viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10h40M34 3l8 7-8 7" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"></path></svg>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="width:88px;height:68px;border-radius:12px;border:2px solid #5EEAD4;background:#1E2640;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font:700 22px 'JetBrains Mono',monospace;color:#5EEAD4">25</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">0x08</span></div>
+<span style="font:600 13px 'JetBrains Mono',monospace">idade</span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<div style="background:#182036;border-radius:12px;padding:12px"><div style="font:700 20px 'JetBrains Mono',monospace;color:#FBBF24">&amp;</div><div style="font-size:13px;line-height:1.4;color:#A3ACC6;margin-top:4px">“endereço de”<br><span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">p = &amp;idade</span></div></div>
+<div style="background:#182036;border-radius:12px;padding:12px"><div style="font:700 20px 'JetBrains Mono',monospace;color:#5EEAD4">*</div><div style="font-size:13px;line-height:1.4;color:#A3ACC6;margin-top:4px">“o que mora lá”<br><span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">*p = 26</span> muda idade</div></div>
+</div>
+<div style="border:1px dashed #2E3858;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;color:#A3ACC6"><strong style="color:#EEF1F8">Analogia:</strong> anotar o endereço de uma casa num papel, em vez de construir uma cópia dela. Quem tem o papel chega à casa original.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showSandbox}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">{{sandboxLabel}}</div>
+<sc-if value="{{isChallenge}}" hint-placeholder-val="{{ false }}">
+<div style="background:#182036;border:1px solid {{goalBorder}};border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<div style="font:600 11px 'JetBrains Mono',monospace;color:#0E1322;background:{{goalBg}};border-radius:6px;padding:3px 6px;flex-shrink:0">{{goalTag}}</div>
+<div style="font-size:14px;line-height:1.4">Faça a célula <span style="font-family:'JetBrains Mono',monospace;color:#5EEAD4">0x04</span> valer <strong>14</strong> usando só o ponteiro.</div>
+</div>
+</sc-if>
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">Sem regras. Toque numa célula para apontar <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">p</span> para ela e mexa no valor pelo ponteiro.</p>
+</sc-if>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="8">
+<button onClick="{{c.pick}}" aria-label="Apontar p para {{c.addr}}" style="min-height:64px;border-radius:12px;border:2px solid {{c.border}};background:{{c.bg}};color:#EEF1F8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 0">
+<span style="font:600 20px 'JetBrains Mono',monospace;color:#5EEAD4">{{c.value}}</span>
+<span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">{{c.addr}}</span>
+<span style="font:600 10px 'JetBrains Mono',monospace;color:#FBBF24;height:12px">{{c.tag}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#0E1322;border:1px dashed {{ptrBorder}}">
+<div style="width:44px;height:44px;border-radius:10px;background:#2A2614;border:2px solid #FBBF24;display:flex;align-items:center;justify-content:center;font:600 18px 'JetBrains Mono',monospace;color:#FBBF24">p</div>
+<div style="display:flex;flex-direction:column;gap:2px;font-family:'JetBrains Mono',monospace">
+<div style="font-size:14px">p = <span style="color:#FBBF24">{{ptrText}}</span></div>
+<div style="font-size:14px">*p = <span style="color:#5EEAD4">{{derefText}}</span></div>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<button onClick="{{inc}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:700 14px 'JetBrains Mono',monospace">*p += 1</button>
+<button onClick="{{dbl}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:700 14px 'JetBrains Mono',monospace">*p *= 2</button>
+<button onClick="{{nullify}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font:600 14px 'JetBrains Mono',monospace">p = NULL</button>
+<button onClick="{{resetBoard}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:600">Recomeçar</button>
+</div>
+<div aria-live="polite" style="font-size:14px;line-height:1.4;color:{{logColor}};min-height:40px">{{log}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:8px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">RESUMO</div>
+<h2 style="margin:0;font-size:26px;line-height:1.15;font-weight:700">Quando usar ponteiros</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Compartilhar dados grandes sem copiá-los.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Ligar pedaços de memória: é assim que nascem listas, árvores e grafos (próximos módulos).</span></div>
+</div>
+<h2 style="margin:6px 0 0;font-size:20px;font-weight:700">Cuidados</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span><span style="font-family:'JetBrains Mono',monospace">NULL</span>: usar <span style="font-family:'JetBrains Mono',monospace">*p</span> sem destino derruba o programa. {{nullNote}}</span></div>
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span>Ponteiro solto: apontar para memória já liberada.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span>Vazamento: memória que ninguém aponta nunca é devolvida.</span></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#A3ACC6">Em JavaScript, Python ou Java você não vê ponteiros, mas toda referência a objeto funciona assim por baixo.</p>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display:flex;gap:10px;align-items:stretch">
+<div style="flex-shrink:0;display:block">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" style="min-height:52px;padding:0 20px;border-radius:14px;border:1px solid #2E3858;background:#182036;color:#EEF1F8;font-size:15px;font-weight:600">Voltar</button>
+</sc-if>
+</div>
+<div style="flex:1;min-width:0;display:block">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" style="width:100%;min-height:52px;border-radius:14px;border:none;background:#5EEAD4;color:#0E1322;font-size:16px;font-weight:700">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<a href="Array.dc.html" style="width:100%;box-sizing:border-box;min-height:52px;padding:6px 12px;border-radius:14px;background:#5EEAD4;color:#0E1322;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px"><span style="font-size:16px;font-weight:700">Concluir módulo</span><span style="font:500 12px 'JetBrains Mono',monospace">próximo: Array</span></a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  board() {
+    return { values: [12, 7, 0, 42, 3, 19, 0, 5], ptr: null, log: 'Toque numa célula para fazer p apontar para ela.', kind: 'info' };
+  }
+  st() { return Object.assign({ step: 0, sawNull: false }, this.board(), this.state || {}); }
+  addr(i) { return '0x' + (i * 4).toString(16).toUpperCase().padStart(2, '0'); }
+  deref(fn, label) {
+    const s = this.st();
+    if (s.ptr === null) {
+      this.setState({ sawNull: true, log: 'Erro: p é NULL. Desreferenciar NULL derruba o programa (segfault).', kind: 'err' });
+      return;
+    }
+    const values = s.values.slice();
+    const before = values[s.ptr];
+    values[s.ptr] = fn(before);
+    const win = s.step === 4 && s.ptr === 1 && values[1] === 14;
+    this.setState({ values: values, log: win ? 'Boa! Você alterou 0x04 só pelo endereço.' : label + ': mem[' + this.addr(s.ptr) + '] foi de ' + before + ' para ' + values[s.ptr] + '.', kind: win ? 'ok' : 'info' });
+  }
+  go(step) { this.setState(Object.assign({ step: step }, this.board())); }
+  renderVals() {
+    const s = this.st();
+    const colors = { info: '#A3ACC6', ok: '#5EEAD4', err: '#F87171' };
+    const solved = s.step === 4 && s.values[1] === 14;
+    const bars = [0, 1, 2, 3, 4, 5].map((i) => ({ bg: i === s.step ? '#5EEAD4' : i < s.step ? '#2F7F76' : '#2E3858', current: i === s.step ? 'step' : 'false', label: 'Ir para o passo ' + (i + 1), pick: () => this.go(i) }));
+    const cells = s.values.map((v, i) => {
+      const on = s.ptr === i;
+      return {
+        value: v, addr: this.addr(i), tag: on ? '▲ p' : '',
+        border: on ? '#FBBF24' : '#2E3858', bg: on ? '#2A2614' : '#1E2640',
+        pick: () => this.setState({ ptr: i, log: 'p = &mem[' + this.addr(i) + ']: p guarda o endereço, não o valor.', kind: 'info' })
+      };
+    });
+    const nextLabels = ['Próximo', 'Próximo', 'Vamos brincar', 'Ir para o desafio', solved ? 'Ver resumo' : 'Ver resumo'];
+    return {
+      stepNum: s.step + 1,
+      bars: bars,
+      isC1: s.step === 0,
+      isC2: s.step === 1,
+      isC3: s.step === 2,
+      isPlay: s.step === 3,
+      isChallenge: s.step === 4,
+      showSandbox: s.step === 3 || s.step === 4,
+      isSummary: s.step === 5,
+      sandboxLabel: s.step === 3 ? 'BRINCAR' : 'DESAFIO',
+      canBack: s.step > 0,
+      notLast: s.step < 5,
+      nextLabel: nextLabels[s.step] || '',
+      cells: cells,
+      ptrText: s.ptr === null ? 'NULL' : this.addr(s.ptr),
+      derefText: s.ptr === null ? '??? (inválido)' : String(s.values[s.ptr]),
+      ptrBorder: s.ptr === null ? '#F87171' : '#FBBF24',
+      log: s.log,
+      logColor: colors[s.kind],
+      goalTag: solved ? 'FEITO' : 'META',
+      goalBg: solved ? '#5EEAD4' : '#FBBF24',
+      goalBorder: solved ? '#5EEAD4' : '#2E3858',
+      nullNote: s.sawNull ? 'Você viu isso acontecer.' : 'Teste no modo Brincar.',
+      inc: () => this.deref((x) => x + 1, '*p += 1'),
+      dbl: () => this.deref((x) => x * 2, '*p *= 2'),
+      nullify: () => this.setState({ ptr: null, log: 'p agora não aponta para nada. Tente usar *p.', kind: 'info' }),
+      resetBoard: () => this.setState(this.board()),
+      next: () => this.go(Math.min(5, s.step + 1)),
+      back: () => this.go(Math.max(0, s.step - 1))
+    };
+  }
+}
+</script>
+</body>
+</html>

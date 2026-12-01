@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bytes e tipos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1322}
+a{color:#5EEAD4}a:hover{color:#99F6E4}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #FBBF24;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E1322;color:#EEF1F8;font-family:'Space Grotesk',system-ui,sans-serif;padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Main.dc.html" aria-label="Sair para a trilha" style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#182036;display:flex;align-items:center;justify-content:center;color:#EEF1F8;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono',monospace;color:#A3ACC6;letter-spacing:0.06em"><span>BYTES E TIPOS</span><span>{{stepNum}}/6</span></div>
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:4px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<button onClick="{{b.pick}}" aria-label="{{b.label}}" aria-current="{{b.current}}" style="height:44px;padding:0;border:none;background:transparent;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;border-radius:3px;background:{{b.bg}}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+
+<sc-if value="{{isC1}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 1/3</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">A memória é medida em bytes.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Um <strong style="color:#EEF1F8">byte</strong> é a menor caixinha que tem endereço próprio. Ele guarda 8 bits, ou seja, um número de <strong style="color:#EEF1F8">0 a 255</strong>.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;gap:10px">
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:4px">
+<sc-for list="{{demoBytes}}" as="d" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:40px;border-radius:6px;border:2px solid {{d.border}};background:#1E2640;display:flex;align-items:center;justify-content:center;font:700 13px 'JetBrains Mono',monospace;color:#5EEAD4">{{d.v}}</div><span style="font:600 10px 'JetBrains Mono',monospace;color:#FBBF24">{{d.a}}</span></div>
+</sc-for>
+</div>
+<div style="font:400 12px 'JetBrains Mono',monospace;color:#A3ACC6;text-align:center">o byte 0x03 guarda 42 = <span style="color:#EEF1F8">00101010</span> em bits</div>
+</div>
+<div style="background:#182036;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:14px;line-height:1.45">Sobre o <span style="font-family:'JetBrains Mono',monospace;color:#FBBF24">0x</span>: é só um prefixo dizendo “isto está em hexadecimal” (base 16), que usa 0–9 e depois A–F.</div>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px;font:600 12px 'JetBrains Mono',monospace;text-align:center">
+<div style="background:#0E1322;border-radius:8px;padding:8px 0"><span style="color:#FBBF24">0x09</span><br>9</div>
+<div style="background:#0E1322;border-radius:8px;padding:8px 0"><span style="color:#FBBF24">0x0A</span><br>10</div>
+<div style="background:#0E1322;border-radius:8px;padding:8px 0"><span style="color:#FBBF24">0x0F</span><br>15</div>
+<div style="background:#0E1322;border-radius:8px;padding:8px 0"><span style="color:#FBBF24">0x10</span><br>16</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isC2}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 2/3</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Cada tipo ocupa um número fixo de bytes.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Um número que vai até 255 cabe em 1 byte. Números maiores precisam de vários bytes <strong style="color:#EEF1F8">seguidos</strong>.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{typeRows}}" as="t" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 15px 'JetBrains Mono',monospace;color:{{t.color}}">{{t.name}}</span><span style="font:400 12px 'JetBrains Mono',monospace;color:#A3ACC6">{{t.size}} · ex.: {{t.sample}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:3px">
+<sc-for list="{{t.cells}}" as="c" hint-placeholder-count="8">
+<div style="height:16px;border-radius:4px;background:{{c.bg}};border:1px solid {{c.border}}"></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#A3ACC6">Tamanhos típicos em C nos computadores de hoje. O endereço de uma variável é o endereço do seu <strong style="color:#EEF1F8">primeiro</strong> byte.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isC3}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:4px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">CONCEITO · 3/3</div>
+<h2 style="margin:0;font-size:28px;line-height:1.15;font-weight:700">Uma string é uma fileira de chars.</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#A3ACC6">Cada letra vira um número (tabela ASCII) e ocupa 1 byte. No fim vem um byte especial, <span style="font-family:'JetBrains Mono',monospace;color:#F0A6CA">\0</span>, que avisa “a string acabou”.</p>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="font:400 14px 'JetBrains Mono',monospace"><span style="color:#A3ACC6">char</span> nome[] = <span style="color:#F0A6CA">"oi"</span>;</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #F0A6CA;background:#2A1C26;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font:700 20px 'JetBrains Mono',monospace">o</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">111</span></div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x20</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:56px;border-radius:10px;border:2px solid #F0A6CA;background:#2A1C26;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font:700 20px 'JetBrains Mono',monospace">i</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">105</span></div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x21</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:56px;border-radius:10px;border:2px dashed #F0A6CA;background:#2A1C26;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font:700 20px 'JetBrains Mono',monospace;color:#F0A6CA">\0</span><span style="font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6">0</span></div><span style="font:600 11px 'JetBrains Mono',monospace;color:#FBBF24">0x22</span></div>
+</div>
+<div style="font:600 13px 'JetBrains Mono',monospace;color:#F0A6CA">2 letras → 3 bytes</div>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">Em JavaScript e Python a string guarda o próprio tamanho e usa Unicode (UTF-8): <span style="font-family:'JetBrains Mono',monospace;color:#EEF1F8">"ã"</span> ocupa 2 bytes. A ideia de bytes em sequência é a mesma.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{showSandbox}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">{{sandboxLabel}}</div>
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:14px;line-height:1.45;color:#A3ACC6">Você tem 16 bytes. Crie variáveis e veja quanto espaço cada tipo ocupa e onde ela começa.</p>
+</sc-if>
+<sc-if value="{{isChallenge}}" hint-placeholder-val="{{ false }}">
+<div style="background:#182036;border:1px solid {{goalBorder}};border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+<div style="font:600 11px 'JetBrains Mono',monospace;color:#0E1322;background:{{goalBg}};border-radius:6px;padding:3px 6px;flex-shrink:0">{{goalTag}}</div>
+<div style="font-size:14px;line-height:1.4">Ocupe <strong>exatamente 16 bytes</strong> usando pelo menos <strong>3 tipos</strong> diferentes.</div>
+</div>
+</sc-if>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font:400 11px 'JetBrains Mono',monospace;color:#A3ACC6"><span>16 bytes</span><span>usados: <span style="color:#EEF1F8">{{used}}</span>/16</span></div>
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:4px">
+<sc-for list="{{mem}}" as="m" hint-placeholder-count="16">
+<div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="width:100%;height:38px;box-sizing:border-box;border-radius:6px;border:2px {{m.borderStyle}} {{m.border}};background:{{m.bg}};display:flex;align-items:center;justify-content:center;font:700 11px 'JetBrains Mono',monospace;color:{{m.fg}}">{{m.text}}</div><span style="font:400 9px 'JetBrains Mono',monospace;color:#A3ACC6">{{m.addr}}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<sc-for list="{{allocBtns}}" as="k" hint-placeholder-count="4">
+<button onClick="{{k.add}}" style="min-height:48px;border-radius:12px;border:2px solid {{k.color}};background:#1E2640;color:#EEF1F8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0"><span style="font:700 14px 'JetBrains Mono',monospace;color:{{k.color}}">{{k.label}}</span><span style="font-size:11px;color:#A3ACC6">{{k.size}}</span></button>
+</sc-for>
+</div>
+<button onClick="{{resetBoard}}" style="min-height:44px;border-radius:12px;border:1px solid #2E3858;background:#222B45;color:#EEF1F8;font-size:14px;font-weight:600">Liberar tudo</button>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{allocList}}" as="v" hint-placeholder-count="2">
+<div style="font:400 13px 'JetBrains Mono',monospace;color:#A3ACC6"><span style="color:{{v.color}}">{{v.name}}</span>: {{v.desc}}</div>
+</sc-for>
+</div>
+<div aria-live="polite" style="font-size:14px;line-height:1.4;color:{{logColor}};min-height:40px">{{log}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:4px">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#5EEAD4;letter-spacing:0.08em">RESUMO</div>
+<h2 style="margin:0;font-size:26px;line-height:1.15;font-weight:700">O que levar daqui</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>Memória = bytes numerados. Endereço = o número do byte.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>O tipo diz quantos bytes ler: <span style="font-family:'JetBrains Mono',monospace">char</span> 1, <span style="font-family:'JetBrains Mono',monospace">int</span> 4, <span style="font-family:'JetBrains Mono',monospace">double</span> 8.</span></div>
+<div style="display:flex;gap:10px"><span style="color:#5EEAD4;font-weight:700">+</span><span>String = chars em sequência + <span style="font-family:'JetBrains Mono',monospace">\0</span> no fim.</span></div>
+</div>
+<h2 style="margin:6px 0 0;font-size:20px;font-weight:700">Cuidado</h2>
+<div style="background:#182036;border:1px solid #2E3858;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45">
+<div style="display:flex;gap:10px"><span style="color:#F87171;font-weight:700">!</span><span>Escrever uma string maior que o espaço reservado invade os bytes vizinhos. Isso é um <strong>buffer overflow</strong>, uma das falhas de segurança mais clássicas (vamos ver na trilha de cybersegurança).</span></div>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#A3ACC6">Na vida real o compilador às vezes deixa bytes vazios entre variáveis (alinhamento) para o processador ler mais rápido. Aqui simplificamos.</p>
+</div>
+</sc-if>
+
+</div>
+
+<div style="display:flex;gap:10px;align-items:stretch">
+<div style="flex-shrink:0;display:block">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" style="min-height:52px;padding:0 20px;border-radius:14px;border:1px solid #2E3858;background:#182036;color:#EEF1F8;font-size:15px;font-weight:600">Voltar</button>
+</sc-if>
+</div>
+<div style="flex:1;min-width:0;display:block">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" style="width:100%;min-height:52px;border-radius:14px;border:none;background:#5EEAD4;color:#0E1322;font-size:16px;font-weight:700">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{ false }}">
+<a href="Memoria.dc.html" style="width:100%;box-sizing:border-box;min-height:52px;padding:6px 12px;border-radius:14px;background:#5EEAD4;color:#0E1322;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px"><span style="font-size:16px;font-weight:700">Concluir módulo</span><span style="font:500 12px 'JetBrains Mono',monospace">próximo: Memória e ponteiros</span></a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  types() {
+    return {
+      char: { label: 'char', size: 1, color: '#5EEAD4', bg: '#16302E', short: 'c' },
+      int: { label: 'int', size: 4, color: '#FBBF24', bg: '#2A2614', short: 'int' },
+      double: { label: 'double', size: 8, color: '#7DA2FF', bg: '#1C2445', short: 'dbl' },
+      str: { label: 'string "oi"', size: 3, color: '#F0A6CA', bg: '#2A1C26', short: '' }
+    };
+  }
+  board() { return { allocs: [], log: 'Escolha um tipo para criar uma variável.', kind: 'info' }; }
+  st() { return Object.assign({ step: 0, solved: false }, this.board(), this.state || {}); }
+  hex(n) { return '0x' + n.toString(16).toUpperCase().padStart(2, '0'); }
+  go(step) { this.setState(Object.assign({ step: step }, this.board())); }
+  renderVals() {
+    const s = this.st();
+    const T = this.types();
+    const colors = { info: '#A3ACC6', ok: '#5EEAD4', err: '#F87171' };
+    const used = s.allocs.reduce((a, x) => a + T[x.type].size, 0);
+    const mem = [];
+    for (let i = 0; i < 16; i++) {
+      const al = s.allocs.find((x) => i >= x.start && i < x.start + T[x.type].size);
+      let text = '', bg = 'transparent', border = '#2E3858', fg = '#EEF1F8', bs = 'dashed';
+      if (al) {
+        const t = T[al.type];
+        const off = i - al.start;
+        bg = t.bg; border = t.color; bs = 'solid'; fg = t.color;
+        if (al.type === 'str') text = ['o', 'i', '\\0'][off];
+        else text = off === 0 ? al.name : '';
+      }
+      mem.push({ addr: this.hex(i), text: text, bg: bg, border: border, fg: fg, borderStyle: bs });
+    }
+    const add = (type) => {
+      const t = T[type];
+      if (used + t.size > 16) { this.setState({ log: 'Não cabe: faltam ' + (used + t.size - 16) + ' byte(s). Seria um “out of memory” em miniatura.', kind: 'err' }); return; }
+      const name = 'abcdefghijklmnop'.charAt(s.allocs.length);
+      const allocs = s.allocs.concat([{ type: type, start: used, name: name }]);
+      const total = used + t.size;
+      const distinct = new Set(allocs.map((x) => x.type)).size;
+      let log = name + ' é um ' + t.label + ': começa em ' + this.hex(used) + ' e ocupa ' + t.size + ' byte(s).';
+      let kind = 'info';
+      let solved = s.solved;
+      if (s.step === 4 && total === 16) {
+        if (distinct >= 3) { log = 'Exato: 16 bytes com ' + distinct + ' tipos diferentes.'; kind = 'ok'; solved = true; }
+        else { log = 'Encheu os 16 bytes, mas com só ' + distinct + ' tipo(s). Libere e tente misturar mais.'; kind = 'err'; }
+      }
+      this.setState({ allocs: allocs, log: log, kind: kind, solved: solved });
+    };
+    const typeRows = ['char', 'int', 'double'].map((k) => {
+      const t = T[k];
+      const cells = [];
+      for (let i = 0; i < 8; i++) cells.push({ bg: i < t.size ? t.bg : 'transparent', border: i < t.size ? t.color : '#2E3858' });
+      return { name: k, color: t.color, size: t.size + (t.size === 1 ? ' byte' : ' bytes'), sample: { char: "'A'", int: '42', double: '3.14' }[k], cells: cells };
+    });
+    typeRows.splice(1, 0, { name: 'bool', color: '#5EEAD4', size: '1 byte', sample: 'true', cells: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ bg: i < 1 ? '#16302E' : 'transparent', border: i < 1 ? '#5EEAD4' : '#2E3858' })) });
+    const nextLabels = ['Próximo', 'Próximo', 'Vamos brincar', 'Ir para o desafio', 'Ver resumo'];
+    return {
+      stepNum: s.step + 1,
+      bars: [0, 1, 2, 3, 4, 5].map((i) => ({ bg: i === s.step ? '#5EEAD4' : i < s.step ? '#2F7F76' : '#2E3858', current: i === s.step ? 'step' : 'false', label: 'Ir para o passo ' + (i + 1), pick: () => this.go(i) })),
+      isC1: s.step === 0,
+      isC2: s.step === 1,
+      isC3: s.step === 2,
+      isPlay: s.step === 3,
+      isChallenge: s.step === 4,
+      showSandbox: s.step === 3 || s.step === 4,
+      isSummary: s.step === 5,
+      sandboxLabel: s.step === 3 ? 'BRINCAR' : 'DESAFIO',
+      canBack: s.step > 0,
+      notLast: s.step < 5,
+      nextLabel: nextLabels[s.step] || '',
+      demoBytes: [7, 0, 255, 42, 3, 18, 0, 99].map((v, i) => ({ v: v, a: this.hex(i), border: i === 3 ? '#FBBF24' : '#2E3858' })),
+      typeRows: typeRows,
+      mem: mem,
+      used: used,
+      allocBtns: ['char', 'int', 'double', 'str'].map((k) => ({ label: T[k].label, color: T[k].color, size: T[k].size + (T[k].size === 1 ? ' byte' : ' bytes'), add: () => add(k) })),
+      allocList: s.allocs.map((x) => ({ name: x.name, color: T[x.type].color, desc: T[x.type].label + ' em ' + this.hex(x.start) + ' · ' + T[x.type].size + 'B' })),
+      goalTag: s.solved ? 'FEITO' : 'META',
+      goalBg: s.solved ? '#5EEAD4' : '#FBBF24',
+      goalBorder: s.solved ? '#5EEAD4' : '#2E3858',
+      log: s.log,
+      logColor: colors[s.kind],
+      resetBoard: () => this.setState(this.board()),
+      next: () => this.go(Math.min(5, s.step + 1)),
+      back: () => this.go(Math.max(0, s.step - 1))
+    };
+  }
+}
+</script>
+</body>
+</html>
